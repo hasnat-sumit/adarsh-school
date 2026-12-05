@@ -93,7 +93,7 @@ function NavigationOverlay({
   onToggleTheme,
 }: NavigationOverlayProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange} modal>
       <DialogContent
         showCloseButton={false}
         className="top-0 left-0 z-50 flex h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-y-auto rounded-none border-0 bg-background p-0 text-foreground shadow-none ring-0 duration-200 sm:max-w-none"
@@ -126,7 +126,7 @@ function NavigationOverlay({
           </header>
 
           <main className="flex flex-1 flex-col">
-            <Container width="wide" className="py-section-compact">
+            <Container width="wide" className="py-6 sm:py-8">
               <Link
                 href="/"
                 onClick={onNavigate}
@@ -139,8 +139,8 @@ function NavigationOverlay({
                 />
               </Link>
 
-              <nav aria-label="Main navigation" className="mt-10 lg:mt-12">
-                <ul className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              <nav aria-label="Main navigation" className="mt-7 sm:mt-8">
+                <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                   {navigationCategories.map((category) => (
                     <li key={category.title}>
                       <h2 className="mb-4 font-heading text-sm font-semibold tracking-[0.14em] text-accent-foreground uppercase">
