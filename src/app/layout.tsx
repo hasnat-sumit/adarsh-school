@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { MainNavbar } from "@/components/public/main-navbar";
 import "./globals.css";
 
 const geist = Geist({
@@ -18,7 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <MainNavbar />
+        {children}
+      </body>
     </html>
   );
 }
